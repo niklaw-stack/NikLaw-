@@ -30,16 +30,28 @@
   .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 300; color: var(--navy); line-height: 1.2; margin-bottom: 1.5rem; }
   .section-title em { font-style: italic; }
   .divider { width: 40px; height: 1px; background: var(--gold); margin-bottom: 2rem; }
-  .insights-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem; margin-top: 3rem; }
-  .insight-card { background: white; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
-  .insight-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
-  .insight-img { height: 180px; background: var(--navy); display: flex; align-items: center; justify-content: center; }
-  .insight-img-text { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: rgba(220, 180, 108, 0.9); font-style: italic; padding: 1.5rem; text-align: center; line-height: 1.4; }
-  .insight-body { padding: 1.5rem; }
-  .insight-tag { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 0.6rem; }
-  .insight-title { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 400; color: var(--navy); line-height: 1.4; margin-bottom: 0.7rem; }
-  .insight-excerpt { font-size: 0.88rem; color: #666; line-height: 1.7; margin-bottom: 1rem; }
-  .insight-date { font-size: 0.78rem; color: #999; letter-spacing: 0.05em; }
+  .latest { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2.5rem; }
+  .latest a { display: block; background: var(--navy); color: var(--white); padding: 2.2rem; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
+  .latest a:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.15); }
+  .latest .type { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .latest h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 400; line-height: 1.3; margin: 0.7rem 0; }
+  .latest p { font-size: 0.9rem; color: rgba(255,255,255,0.7); }
+  .latest .date { font-size: 0.78rem; color: var(--gold-light); margin-top: 1rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 2rem 0 1rem; }
+  .filters button { font: 500 0.7rem 'Jost', sans-serif; letter-spacing: 0.15em; text-transform: uppercase; background: none; border: 1px solid var(--gold); color: var(--navy); padding: 0.7rem 1.2rem; min-height: 44px; cursor: pointer; }
+  .filters button.on { background: var(--navy); border-color: var(--navy); color: var(--white); }
+  .year { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--gold); font-weight: 300; margin: 2.5rem 0 0.5rem; }
+  .pubs { list-style: none; border-top: 1px solid var(--light-gray); }
+  .pubs li { border-bottom: 1px solid var(--light-gray); }
+  .pubs a { display: grid; grid-template-columns: 7.5rem minmax(0,1fr); gap: 1.5rem; padding: 1.4rem 0.5rem; text-decoration: none; color: inherit; transition: background 0.2s; }
+  .pubs a:hover { background: var(--cream); }
+  .pubs .when { font-size: 0.8rem; color: #888; padding-top: 0.2rem; }
+  .pubs .type { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .pubs h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 400; color: var(--navy); line-height: 1.35; margin: 0.2rem 0 0.3rem; }
+  .pubs p { font-size: 0.88rem; color: #666; }
+  .pubs .soon { pointer-events: none; }
+  .pubs .soon h3 { color: #777; }
+  @media (max-width: 600px) { .pubs a { grid-template-columns: 1fr; gap: 0.3rem; } }
   .insights-note { background: var(--navy); color: rgba(255,255,255,0.7); padding: 2rem 3rem; margin-top: 3rem; font-size: 0.9rem; line-height: 1.8; border-left: 3px solid var(--gold); }
   .insights-note strong { color: #d4b07a; font-weight: 500; }
   footer { background: var(--navy); color: rgba(255,255,255,0.5); padding: 2.5rem 2rem; text-align: center; font-size: 0.78rem; border-top: 1px solid rgba(184,150,90,0.2); }
@@ -70,77 +82,21 @@
 
 <div class="section" style="background: white;">
   <div class="section-inner">
-    <div class="section-label">Recent Articles</div>
+    <div class="section-label">Latest</div>
     <h2 class="section-title">From the <em>Desk of the Firm</em></h2>
     <div class="divider"></div>
+    <div class="latest" id="latest"></div>
 
-    <div class="insights-grid">
-
-      <div class="insight-card">
-        <div class="insight-img"><div class="insight-img-text">AI &amp; Patent Inventorship</div></div>
-        <div class="insight-body">
-          <div class="insight-tag">Patent Law</div>
-          <div class="insight-title">Who Owns an AI-Generated Invention? The Evolving Question of Inventorship</div>
-          <div class="insight-excerpt">Courts and the USPTO continue to grapple with whether artificial intelligence systems can qualify as inventors under the Patent Act — and what that means for patent holders.</div>
-          <div class="insight-date">Coming Soon</div>
-        </div>
-      </div>
-
-      <div class="insight-card">
-        <div class="insight-img"><div class="insight-img-text">Foreign Filing Strategy</div></div>
-        <div class="insight-body">
-          <div class="insight-tag">International IP</div>
-          <div class="insight-title">Strategic Timing in International Patent Prosecution: Key Considerations</div>
-          <div class="insight-excerpt">Navigating PCT deadlines, national phase entries, and international filing strategies requires careful planning. A misstep can mean permanent loss of rights in key markets.</div>
-          <div class="insight-date">Coming Soon</div>
-        </div>
-      </div>
-
-      <div class="insight-card">
-        <div class="insight-img"><div class="insight-img-text">Trade Secret Protection</div></div>
-        <div class="insight-body">
-          <div class="insight-tag">Trade Secrets</div>
-          <div class="insight-title">Trade Secrets vs. Patents: Choosing the Right Protection for Your Innovation</div>
-          <div class="insight-excerpt">For many inventions, the decision between patent protection and trade secret protection is a strategic one with long-term consequences. Here's how to think through the tradeoffs.</div>
-          <div class="insight-date">Coming Soon</div>
-        </div>
-      </div>
-
-      <div class="insight-card">
-        <div class="insight-img"><div class="insight-img-text">USPTO Practice Updates</div></div>
-        <div class="insight-body">
-          <div class="insight-tag">Patent Prosecution</div>
-          <div class="insight-title">Recent USPTO Guidance on Alice/Mayo: What Practitioners Need to Know</div>
-          <div class="insight-excerpt">The line between patent-eligible and patent-ineligible subject matter remains one of the most contested areas of U.S. patent law. Recent guidance offers some clarity — and new questions.</div>
-          <div class="insight-date">Coming Soon</div>
-        </div>
-      </div>
-
-      <div class="insight-card">
-        <div class="insight-img"><div class="insight-img-text">Startup IP Strategy</div></div>
-        <div class="insight-body">
-          <div class="insight-tag">Business Strategy</div>
-          <div class="insight-title">Building an IP Portfolio from Day One: Advice for Early-Stage Companies</div>
-          <div class="insight-excerpt">For startups, intellectual property is often the most valuable asset. A proactive strategy — established early — can be the difference between a defensible market position and an exposed one.</div>
-          <div class="insight-date">Coming Soon</div>
-        </div>
-      </div>
-
-      <div class="insight-card">
-        <div class="insight-img"><div class="insight-img-text">Trademark Enforcement</div></div>
-        <div class="insight-body">
-          <div class="insight-tag">Trademark</div>
-          <div class="insight-title">When to Send a Cease and Desist — and When to Hold Back</div>
-          <div class="insight-excerpt">Trademark enforcement requires a calibrated approach. An aggressive C&amp;D can escalate into costly litigation; a passive posture risks abandonment claims. Here's how to strike the right balance.</div>
-          <div class="insight-date">Coming Soon</div>
-        </div>
-      </div>
-
+    <div class="section-label" style="margin-top:4rem">All Publications</div>
+    <div class="filters" id="filters">
+      <button class="on" data-f="all">All</button>
+      <button data-f="Article">Articles</button>
+      <button data-f="Case Summary">Case Summaries</button>
     </div>
+    <div id="list"></div>
 
     <div class="insights-note">
       <strong>Note:</strong> Insights are for informational purposes only and do not constitute legal advice. </div>
-
   </div>
 </div>
 
@@ -148,5 +104,42 @@
   <p>© 2026 Law Offices of Nikitas E. Nicolakis &nbsp;|&nbsp; Attorney Advertising &nbsp;|&nbsp; <a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Disclaimer</a></p>
 </footer>
 
+<script>
+/* ===== PUBLICATIONS =====
+   To add a publication: copy one line below, put it at the TOP of the list,
+   and fill in the fields. "url" points to the article page in /articles.
+   Leave url empty ("") for an item that is not published yet ("Coming Soon"). */
+const pubs = [
+  { date: "2026-12-15", type: "Article", topic: "Patent Law", title: "Sample: Who Owns an AI-Generated Invention?", summary: "Sample entry to preview the layout. Replace with your first real publication.", url: "articles/sample-article.html" },
+  { date: "", type: "Article", topic: "International IP", title: "Strategic Timing in International Patent Prosecution: Key Considerations", summary: "Navigating PCT deadlines, national phase entries, and international filing strategies requires careful planning.", url: "" },
+  { date: "", type: "Article", topic: "Trade Secrets", title: "Trade Secrets vs. Patents: Choosing the Right Protection for Your Innovation", summary: "For many inventions, the decision between patent protection and trade secret protection is a strategic one with long-term consequences.", url: "" },
+  { date: "", type: "Article", topic: "Patent Prosecution", title: "Recent USPTO Guidance on Alice/Mayo: What Practitioners Need to Know", summary: "The line between patent-eligible and patent-ineligible subject matter remains one of the most contested areas of U.S. patent law.", url: "" },
+  { date: "", type: "Article", topic: "Business Strategy", title: "Building an IP Portfolio from Day One: Advice for Early-Stage Companies", summary: "For startups, intellectual property is often the most valuable asset.", url: "" },
+  { date: "", type: "Article", topic: "Trademark", title: "When to Send a Cease and Desist and When to Hold Back", summary: "Trademark enforcement requires a calibrated approach.", url: "" },
+];
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt = d => d ? new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "Coming Soon";
+  const live = pubs.filter(p => p.url);
+  document.getElementById("latest").innerHTML = live.slice(0, 3).map(p =>
+    `<a href="${esc(p.url)}"><div class="type">${esc(p.type)} · ${esc(p.topic)}</div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p><div class="date">${fmt(p.date)}</div></a>`).join("");
+  const row = p => `<li><a href="${esc(p.url) || "#"}"${p.url ? "" : ' class="soon"'}><div class="when">${fmt(p.date)}</div><div><div class="type">${esc(p.type)} · ${esc(p.topic)}</div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></div></a></li>`;
+  const render = f => {
+    const shown = pubs.filter(p => f === "all" || p.type === f);
+    const groups = {};
+    shown.forEach(p => { const y = p.date ? p.date.slice(0, 4) : "Forthcoming"; (groups[y] = groups[y] || []).push(p); });
+    const keys = Object.keys(groups).sort((a, b) => a === "Forthcoming" ? 1 : b === "Forthcoming" ? -1 : b - a);
+    document.getElementById("list").innerHTML = keys.length
+      ? keys.map(y => `<div class="year">${y}</div><ul class="pubs">${groups[y].map(row).join("")}</ul>`).join("")
+      : '<p style="margin-top:2rem;color:#888">Nothing here yet.</p>';
+  };
+  document.getElementById("filters").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    document.querySelectorAll("#filters button").forEach(x => x.classList.toggle("on", x === b));
+    render(b.dataset.f);
+  });
+  render("all");
+}
+</script>
 </body>
 </html>
